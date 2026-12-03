@@ -152,7 +152,7 @@ footer{color:#7f8bab;font-size:12px;text-align:center;margin-top:40px}
 </defs></svg>
 <nav><a href="#portada">Portada</a><a href="#inicio">Inicio</a><a href="#leyenda">Leyenda</a><a href="#metodo">Método</a><a class="w" href="#worship">1-5-6-4</a><a class="w" href="#adoracion">Adoración</a><a class="p" href="#escalas">Escalas</a><a class="c" href="#fills">Fills</a><a class="v" href="#pasos">Frases de paso</a><a class="y" href="#slap">Slap</a><a href="#ghost">Ghost notes</a><a class="c" href="#ritmos">Ritmos</a><a class="v" href="#acordes">Acordes</a>
 <span class="tools"><span id="nsSel" class="nssel"><button data-n="5" class="on" onclick="setStrings(5)">5 cuerdas</button><button data-n="4" onclick="setStrings(4)">4 cuerdas</button></span><select id="bpm" aria-label="Tempo"><option>60</option><option>70</option><option selected>80</option><option>90</option><option>100</option><option>110</option><option>120</option><option>140</option></select>BPM
-<select id="tone" aria-label="Sonido"><optgroup label="Yamaha TRBX605"><option value="finger" selected>TRBX605 · Dedos</option><option value="active">TRBX605 · Activo brillante</option><option value="deep">TRBX605 · Grave/redondo</option><option value="pick">TRBX605 · Púa</option></optgroup><optgroup label="Estilos de pastilla"><option value="pbass">Estilo P-Bass</option><option value="jazz">Estilo Jazz · ambas</option><option value="jazzb">Estilo Jazz · puente</option><option value="soap">Soapbar (humbucker)</option></optgroup></select><label><input type="checkbox" id="met"> Metrónomo</label> <label><input type="checkbox" id="loop"> 🔁 Loop</label> <label><input type="checkbox" id="chd" checked> 🎹 Acordes</label> <label><input type="checkbox" id="vz" checked> 🎬 Vista</label> · <span id="prog">0/323</span></span></nav>
+<select id="tone" aria-label="Sonido"><optgroup label="Yamaha TRBX605"><option value="finger" selected>TRBX605 · Dedos</option><option value="active">TRBX605 · Activo brillante</option><option value="deep">TRBX605 · Grave/redondo</option><option value="pick">TRBX605 · Púa</option></optgroup><optgroup label="Estilos de pastilla"><option value="pbass">Estilo P-Bass</option><option value="jazz">Estilo Jazz · ambas</option><option value="jazzb">Estilo Jazz · puente</option><option value="soap">Soapbar (humbucker)</option></optgroup></select><label><input type="checkbox" id="met"> Metrónomo</label> <label><input type="checkbox" id="loop"> 🔁 Loop</label> <label><input type="checkbox" id="chd" checked> 🎹 Acordes</label> <select id="ksnd" aria-label="Sonido de acordes"><option value="both" selected>Piano + pad</option><option value="ep">Piano eléctrico</option><option value="pad">Pad worship</option></select> <label><input type="checkbox" id="vz" checked> 🎬 Vista</label> · <span id="prog">0/323</span></span></nav>
 <div class="pl" id="pl"><div class="pl-top"><span id="plTitle">—</span><span class="pl-bpm">● <b id="plBpm">80</b> BPM</span><button class="pl-x" onclick="plClose()" aria-label="Cerrar">✕</button></div>
 <div id="plNeck"></div><div class="pl-bar"><span id="plBarL">COMPÁS 1</span></div><div id="plTab"></div><div class="pl-prog"><i id="plProg"></i></div></div>
 <main>
@@ -190,7 +190,7 @@ footer{color:#7f8bab;font-size:12px;text-align:center;margin-top:40px}
 <p><b>Slide</b> (<b>/7</b> sube, <b></b> baja; «S» en el mapa): toca la primera nota y desliza el mismo dedo sin soltar la presión ni volver a pulsar.</p>
 <p><b>Hammer-on (h)</b>: martilla con otro dedo un traste más agudo en la misma cuerda, sin pulsar. <b>Pull-off (p)</b>: quita el dedo tirando un poco de la cuerda para que suene la nota más grave.</p>
 <p><b>Slap</b>: <b>T</b> = golpe de pulgar · <b>P</b> = pop con el índice · <b>x</b> = nota muerta (cuerda apagada).</p><p><b>Ghost note</b> (<b>x</b> gris): la mano izquierda toca la cuerda sin presionar y la derecha pulsa suave; suena como percusión.</p></div>
-<div class="box" style="--c:#ff2e88"><h5><i>6</i>APLICACIÓN</h5><p><b>▶ Escuchar</b> reproduce el ejemplo al tempo elegido arriba con un sonido modelado de bajo de 5 cuerdas tipo TRBX605 (Dedos, Activo, Grave, Púa) o estilos de pastilla P-Bass, Jazz y Soapbar. Con <b>🎹 Acordes</b> un teclado toca la progresión de cada ejemplo debajo del bajo. Activa <b>Metrónomo</b> para una cuenta de entrada de 4 tiempos y <b>🔁 Loop</b> para que el ejemplo se repita sin parar; toca el botón otra vez para detenerlo. Marca <b>Dominado</b> para seguir tu progreso (se guarda en este navegador). En fills y licks, el menú <b>Tonalidad</b> pasa el ejemplo a cualquier tono y recalcula mapa, tablatura y audio.</p></div>
+<div class="box" style="--c:#ff2e88"><h5><i>6</i>APLICACIÓN</h5><p><b>▶ Escuchar</b> reproduce el ejemplo al tempo elegido arriba con un sonido modelado de bajo de 5 cuerdas tipo TRBX605 (Dedos, Activo, Grave, Púa) o estilos de pastilla P-Bass, Jazz y Soapbar. Con <b>🎹 Acordes</b> un teclado (piano eléctrico, pad worship o los dos, con reverberación) toca la progresión de cada ejemplo debajo del bajo. Activa <b>Metrónomo</b> para una cuenta de entrada de 4 tiempos y <b>🔁 Loop</b> para que el ejemplo se repita sin parar; toca el botón otra vez para detenerlo. Marca <b>Dominado</b> para seguir tu progreso (se guarda en este navegador). En fills y licks, el menú <b>Tonalidad</b> pasa el ejemplo a cualquier tono y recalcula mapa, tablatura y audio.</p></div>
 </div></section>
 
 <section class="panel" id="metodo"><p class="kick"><span style="background:#1ec8f5"></span>CÓMO UTILIZAR EL MATERIAL</p>
@@ -2388,10 +2388,33 @@ const QUAL={'':[0,4,7],'m':[0,3,7],'7':[0,4,7,10],'maj7':[0,4,7,11],'m7':[0,3,7,
 function chordNotes(lb){const m=lb.trim().match(/^([A-G])([#b]?)(maj7|m7|7sus|sus2|sus4|sus|dim|m|7|°|6)?/);if(!m)return null;
  const r=(({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]])+(m[2]=='#'?1:m[2]=='b'?-1:0)+12)%12;const iv=QUAL[m[3]||'']||QUAL[''];
  return iv.map(i=>{const pc=(r+i)%12;let x=55+((pc-55)%12+12)%12;return x})}
-function pad(notes,t,d){const g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+.06);g.gain.setValueAtTime(.055,t+Math.max(.07,d-.12));g.gain.linearRampToValueAtTime(0,t+d+.15);
- lp.connect(g);g.connect(ctx.destination);
- notes.forEach(m=>{const f=440*Math.pow(2,(m-69)/12);[['triangle',0],['sine',4]].forEach(([ty,dt])=>{const o=ctx.createOscillator();o.type=ty;o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+.2);activeSrc.push(o)})})}
+let PB=null;
+function padBus(){if(PB&&PB.c===ctx)return PB;const out=ctx.createGain();out.gain.value=1.4;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
+ const dry=ctx.createGain();dry.gain.value=.8;const wet=ctx.createGain();wet.gain.value=.38;
+ const cv=ctx.createConvolver();const L=Math.floor(ctx.sampleRate*2.6),ir=ctx.createBuffer(2,L,ctx.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;for(let i=0;i<L;i++){lp+=.35*((Math.random()*2-1)-lp);d[i]=lp*Math.pow(1-i/L,2.6)}}cv.buffer=ir;
+ const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;
+ out.connect(hp);hp.connect(dry);hp.connect(cv);cv.connect(wet);dry.connect(comp);wet.connect(comp);comp.connect(ctx.destination);
+ PB={c:ctx,inp:out};return PB}
+/* voicing abierto: tónica abajo, 3ra/5ta/7ma arriba y tónica duplicada arriba */
+function voice(notes){const pcs=notes.map(m=>m%12),r=pcs[0];const v=[48+((r-48)%12+12)%12];
+ pcs.slice(1).forEach(pc=>{let x=55+((pc-55)%12+12)%12;v.push(x)});v.push(v[0]+12);if(v[0]+24<=76)v.push(v[0]+24);
+ return [...new Set(v)].sort((a,b)=>a-b)}
+function epNote(m,t,d,dest){const f=440*Math.pow(2,(m-69)/12),c=ctx.createOscillator(),mo=ctx.createOscillator(),mg=ctx.createGain(),tn=ctx.createOscillator(),tg=ctx.createGain(),a=ctx.createGain();
+ c.type='sine';c.frequency.value=f;mo.type='sine';mo.frequency.value=f;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.18,t+1.4);
+ tn.type='sine';tn.frequency.value=f*14;tg.gain.setValueAtTime(f*.9,t);tg.gain.exponentialRampToValueAtTime(1,t+.09);
+ mo.connect(mg);mg.connect(c.frequency);tn.connect(tg);tg.connect(c.frequency);
+ const lv=.07*Math.pow(.985,Math.max(0,m-55));a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(lv,t+.006);a.gain.exponentialRampToValueAtTime(lv*.45,t+1.2);
+ a.gain.setValueAtTime(lv*.45,t+Math.max(.02,d-.05));a.gain.setTargetAtTime(0,t+d,.12);
+ c.connect(a);a.connect(dest);[c,mo,tn].forEach(o=>{o.start(t);o.stop(t+d+.8);activeSrc.push(o)})}
+function padNote(m,t,d,dest){const f=440*Math.pow(2,(m-69)/12),lp=ctx.createBiquadFilter(),a=ctx.createGain();lp.type='lowpass';lp.Q.value=.6;
+ lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1500,t+Math.min(1.2,d));
+ const lv=.022;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(lv,t+Math.min(.35,d*.4));a.gain.setValueAtTime(lv,t+Math.max(.05,d-.05));a.gain.setTargetAtTime(0,t+d,.25);
+ lp.connect(a);a.connect(dest);[-9,0,9].forEach(dt=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+1.3);activeSrc.push(o)})}
+function pad(notes,t,d){const B=padBus().inp,mode=(document.getElementById('ksnd')||{}).value||'both',v=voice(notes);
+ if(mode!='pad')v.forEach(m=>epNote(m,t,d,B));if(mode!='ep')v.slice(0,4).forEach(m=>padNote(m,t,d,B))}
+
 function backing(card,t0,s16){if(!document.getElementById('chd').checked||!card||!card.dataset.ex)return;const X=JSON.parse(card.dataset.ex);
  const ch=card.querySelector('.ch');const labs=(ch?ch.textContent:X.c).split('→').map(x=>x.trim()).filter(Boolean);const T=X.t,seg=T/labs.length;
  labs.forEach((lb,i)=>{const n=chordNotes(lb);if(n)pad(n,t0+i*seg*s16,seg*s16*.98)})}
