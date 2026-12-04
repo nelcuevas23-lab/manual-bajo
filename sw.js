@@ -1,5 +1,5 @@
 /* Manual Visual del Bajo: funciona sin internet y se actualiza cuando hay conexión */
-const C='bajo-v4';const A=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const C='bajo-v5';const A=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))});
 /* solo borra cachés viejas del manual, nunca las de otros juegos del mismo sitio */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bajo-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
