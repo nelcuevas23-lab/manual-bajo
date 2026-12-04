@@ -2321,7 +2321,7 @@ footer{color:#7f8bab;font-size:12px;text-align:center;margin-top:40px}
 let rafId=0;function light(card,i,on){card.querySelectorAll(`[data-n~="${i}"]`).forEach(el=>{el.classList.toggle('lit',!!on);if(el.classList.contains('nd'))card.querySelectorAll(`.str[data-s="${el.dataset.s}"]`).forEach(st=>st.classList.toggle('lit',!!on))})}
 let ctx=null,timers=[],bus=null,busTone=null,cache={};
 const TONES={
- pj:{p:.19,q:[[.27,1],[.095,.45]],roll:1.62,T1:4.2,df:780,thump:.16,B:.00014,low:[95,3.2],mid:[380,.8,-1.8],high:[2400,1.5],lp:5000,drive:1.15,exc:.26,pr:1200,pa:.7,pw:650},
+ pj:{p:.19,q:[[.27,1],[.095,.45]],roll:1.62,T1:4.2,df:780,thump:.16,B:.00014,low:[95,3.2],mid:[380,.8,-1.8],high:[2400,1.5],lp:5000,drive:1.05,exc:.2,pr:1200,pa:.7,pw:650},
  rec:{p:.21,q:.20,roll:1.75,T1:3.4,df:520,thump:.30,B:.00018,low:[85,2],mid:[700,1,1],high:[2500,-1],lp:6000,drive:1.3,exc:.3},
  finger:{p:.21,q:.20,roll:1.75,T1:3.4,df:520,thump:.30,B:.00018,low:[90,4],mid:[700,1,1.5],high:[2500,-6],lp:4300,drive:1.5,exc:.30},
  active:{p:.12,q:.11,roll:1.35,T1:3.8,df:950,thump:.22,B:.00022,low:[70,5],mid:[1000,.9,3.5],high:[3200,2],lp:7000,drive:1.8,exc:.30},
@@ -2349,24 +2349,27 @@ function recBuf(m,set){const RS=SBUF[set||'rec'];if(!RS||!ctx)return null;let be
  const P=sr/(440*Math.pow(2,(m-69)/12)),seg=Math.max(Math.floor(P*Math.max(2,Math.round(Math.min(sr*.12,base*.3)/P))),64),xf=Math.floor(seg/3),s0=Math.max(0,base-seg-xf);
  let w=base,g=1;while(w<len){for(let k=0;k<seg&&w<len;k++,w++){const a=o[s0+k],fade=k<xf?k/xf:1;o[w]=(k<xf?o[w-seg]*(1-fade)+a*fade:a)*g;}g*=.93}
  const fo=Math.floor(sr*.03);for(let i=0;i<fo;i++)o[len-1-i]*=i/fo;return ob}
+/* salida maestra: deja espacio y limita picos para que nunca distorsione (sin crack ni ruido) */
+let MB=null;function master(){if(MB&&MB.c===ctx)return MB.g;const g=ctx.createGain();g.gain.value=.78;const lim=ctx.createDynamicsCompressor();
+ lim.threshold.value=-4;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;const sub=ctx.createBiquadFilter();sub.type='highpass';sub.frequency.value=32;sub.Q.value=.6;g.connect(sub);sub.connect(lim);lim.connect(ctx.destination);MB={c:ctx,g};return g}
 function makeBus(){const T=TONES[tone()]||TONES.finger;
  const inp=ctx.createGain();
  const ls=ctx.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=T.low[0];ls.gain.value=T.low[1];
  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=T.mid[0];pk.Q.value=T.mid[1];pk.gain.value=T.mid[2];
  const hs=ctx.createBiquadFilter();hs.type='highshelf';hs.frequency.value=T.high[0];hs.gain.value=T.high[1];
  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.lp;lp.Q.value=.7;
- const ws=ctx.createWaveShaper();const c=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;c[i]=Math.tanh(T.drive*x)/Math.tanh(T.drive)}ws.curve=c;
+ const ws=ctx.createWaveShaper();const c=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;c[i]=Math.tanh(T.drive*x)/Math.tanh(T.drive)}ws.curve=c;ws.oversample='4x';
  /* excitador de graves: crea armónicos para que el grave se oiga en bocinas pequeñas */
  const xl=ctx.createBiquadFilter();xl.type='lowpass';xl.frequency.value=160;
- const xs=ctx.createWaveShaper();const c2=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;c2[i]=Math.tanh(5*x)}xs.curve=c2;
+ const xs=ctx.createWaveShaper();const c2=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;c2[i]=Math.tanh(2.2*x)/Math.tanh(2.2)}xs.curve=c2;xs.oversample='4x';
  const xh=ctx.createBiquadFilter();xh.type='highpass';xh.frequency.value=140;
- const xb=ctx.createBiquadFilter();xb.type='lowpass';xb.frequency.value=900;
+ const xb=ctx.createBiquadFilter();xb.type='lowpass';xb.frequency.value=650;
  const xg=ctx.createGain();xg.gain.value=T.exc;
  const cp=ctx.createDynamicsCompressor();cp.threshold.value=-22;cp.knee.value=12;cp.ratio.value=3.5;cp.attack.value=.012;cp.release.value=.22;
  const mg=ctx.createGain();mg.gain.value=1.0;
  inp.connect(ls);ls.connect(pk);pk.connect(hs);hs.connect(lp);lp.connect(ws);ws.connect(cp);
  inp.connect(xl);xl.connect(xs);xs.connect(xh);xh.connect(xb);xb.connect(xg);xg.connect(cp);
- cp.connect(mg);mg.connect(ctx.destination);bus=inp;busTone=tone();}
+ cp.connect(mg);mg.connect(master());bus=inp;busTone=tone();}
 /* Síntesis modal de cuerda de bajo: armónicos con posición de pulsación y de pastilla,
    inarmonía de cuerda entorchada, agudos que se apagan antes y golpe del dedo */
 function ksBuf(m,tov){let tn=tov||tone(),key=tn+m;if(cache[key])return cache[key];const SMAP={rec:['rec','finger']};if(SMAP[tn]){const rb=recBuf(m,SMAP[tn][0]);if(rb)return cache[key]=rb;tn=SMAP[tn][1]}const T=TONES[tn];
@@ -2414,7 +2417,7 @@ function padBus(){if(PB&&PB.c===ctx)return PB;const out=ctx.createGain();out.gai
  const dry=ctx.createGain();dry.gain.value=.55;const wet=ctx.createGain();wet.gain.value=.6;
  const cv=ctx.createConvolver();const L=Math.floor(ctx.sampleRate*4.2),ir=ctx.createBuffer(2,L,ctx.sampleRate);
  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let l1=0,l2=0;for(let i=0;i<L;i++){l1+=.18*((Math.random()*2-1)-l1);l2+=.18*(l1-l2);d[i]=l2*Math.pow(1-i/L,3)*Math.min(1,i/(ctx.sampleRate*.03))}}cv.buffer=ir;
- out.connect(hp);hp.connect(lp);lp.connect(dry);lp.connect(cv);cv.connect(wet);dry.connect(comp);wet.connect(comp);comp.connect(ctx.destination);
+ out.connect(hp);hp.connect(lp);lp.connect(dry);lp.connect(cv);cv.connect(wet);dry.connect(comp);wet.connect(comp);comp.connect(master());
  PB={c:ctx,inp:out};return PB}
 /* voicing suave: notas en el registro medio, sin notas agudas que rechinen */
 function voice(notes){const pcs=notes.map(m=>m%12),r=pcs[0];const v=[48+((r-48)%12+12)%12];
