@@ -150,8 +150,8 @@ footer{color:#7f8bab;font-size:12px;text-align:center;margin-top:40px}
 .pl-tabbox{background:#0f0f16;border-radius:14px;padding:4px 4px 0;margin:4px 0 2px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .pl-tn text{fill:#fff!important;font-size:16px!important;font-weight:800;font-family:Poppins}.pl-tn rect{fill:#0f0f16!important}
 .pl-tn.on text{fill:#ffb43a!important}.pl-tn.past text{fill:#6b6e80!important}
-.pl-neck{height:210px;overflow:hidden;perspective:900px;margin:0 -12px -12px;position:relative}
-.pl-3d{position:absolute;left:-14%;top:-30px;width:120%;transform:rotateX(34deg) rotateZ(33deg);transform-origin:30% 40%}
+.pl-neck{height:250px;overflow:hidden;perspective:1100px;margin:0 -12px -6px;position:relative}
+.pl-3d{position:absolute;left:0;top:44px;width:100%;transform:rotateX(28deg) rotateZ(24deg);transform-origin:50% 50%}
 .pl-fn{fill:#c9c6dd!important;font-size:17px!important;font-weight:600!important}.pl-fn.on{fill:#ffb43a!important;font-size:20px!important;font-weight:900!important}
 .pl-str.on{stroke:#ff9a1a!important;animation:plvib .6s ease-out}.pl-glo.on{opacity:.35;animation:plglo .8s ease-out}@keyframes plglo{0%{opacity:.7}100%{opacity:.3}}
 @keyframes plvib{0%{stroke-width:9}30%{stroke-width:6}100%{stroke-width:4.5}}.pl-str.on{stroke-width:4.5}
@@ -586,7 +586,7 @@ const PCC=['#ff6b3d','#ff9f1c','#ff3fbf','#b06bff','#ff4d4d','#4dd2ff','#ff8c1a'
 const NNP=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
 let PL=null;
 /* ===== Vista estilo app: tablatura que corre + mástil en 3D ===== */
-function plGeom(){const fs=PL.ev.map(e=>e.f);let lo=Math.max(0,Math.min(...fs)-1),hi=Math.max(...fs)+1;if(hi-lo<7)hi=lo+7;if(hi>14){hi=14;lo=Math.max(0,hi-9)}return{lo,hi}}
+function plGeom(){const fs=PL.ev.map(e=>e.f);let lo=Math.max(0,Math.min(...fs)-2),hi=Math.max(...fs)+2;if(hi-lo<9)hi=lo+9;if(hi>15)hi=15;return{lo,hi}}
 const PLU=30,PLX=150;
 function plFretX(f,G){const sc=f=>1-Math.pow(2,-f/12);const a=sc(Math.max(0,G.lo-.6)),b=sc(G.hi+.4);return 40+(sc(f)-a)/(b-a)*600}
 function plOpen(card,b,t0,s16,Lb){if(!document.getElementById('vz').checked)return;
