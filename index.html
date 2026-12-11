@@ -166,6 +166,7 @@ body.plon main{padding-bottom:460px!important}
 .mtr{width:100%;height:auto}.mtr-ch{fill:#fff;font:700 12px Poppins,sans-serif}.mtr-n{font:800 14px Poppins,sans-serif}.mtr-l{fill:#9fb0d6;font:600 10.5px Poppins,sans-serif}
 .lab-safe p{margin:4px 0;font-size:13px}.safe{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.safe span{background:#0e1630;border:1px solid #223055;border-radius:10px;padding:4px 8px;font-size:12.5px}.safe b{color:#ff2e88;margin-right:4px}
 .fnn{fill:#0b0f1c;font:800 9px Poppins,sans-serif}
+.libnav{display:flex;gap:8px}.libnav button{background:#121c38;color:#fff;border:1px solid #ffc21a;border-radius:12px;padding:6px 12px;font:700 13px Poppins,sans-serif}.lib-done{font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
 #lab .card,#escalas .card,#penta .card{max-width:760px}
 </style></head><body><svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2e1c"/><stop offset=".5" stop-color="#3b2416"/><stop offset="1" stop-color="#2c1a10"/></linearGradient>
@@ -173,7 +174,7 @@ body.plon main{padding-bottom:460px!important}
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1ec8f5"/></marker>
 </defs></svg>
-<nav><a href="#portada">Inicio</a><a class="w" href="#guia">Qué tocar</a><a class="y" href="#lab">Practicar fills</a><a class="p" href="#escalas">Mayores y menores</a><a class="c" href="#penta">Pentatónicas</a><a class="y" href="#slap">Slap</a><a href="#ghost">Ghost notes</a>
+<nav><a href="#portada">Inicio</a><a class="w" href="#guia">Qué tocar</a><a class="y" href="#lab">Practicar fills</a><a class="p" href="#escalas">Mayores y menores</a><a class="c" href="#penta">Pentatónicas</a><a class="w" href="#mastil">Mástil completo</a><a class="y" href="#biblioteca">Biblioteca 150+</a><a class="y" href="#slap">Slap</a><a href="#ghost">Ghost notes</a>
 <span class="tools"><span id="nsSel" class="nssel"><button data-n="5" class="on" onclick="setStrings(5)">5 cuerdas</button><button data-n="4" onclick="setStrings(4)">4 cuerdas</button></span><select id="bpm" aria-label="Tempo"><option>60</option><option>70</option><option selected>80</option><option>90</option><option>100</option><option>110</option><option>120</option><option>140</option></select>BPM
 <select id="tone" aria-label="Sonido"><optgroup label="Recomendado"><option value="pj" selected>PJ Bass · Clean Warm</option></optgroup><optgroup label="Tu audio"><option value="rec">P-Bass (tu grabación)</option></optgroup><optgroup label="Yamaha TRBX605"><option value="finger">TRBX605 · Dedos</option><option value="active">TRBX605 · Activo brillante</option><option value="deep">TRBX605 · Grave/redondo</option><option value="pick">TRBX605 · Púa</option></optgroup><optgroup label="Estilos de pastilla"><option value="pbass">Estilo P-Bass</option><option value="jazz">Estilo Jazz · ambas</option><option value="jazzb">Estilo Jazz · puente</option><option value="soap">Soapbar (humbucker)</option></optgroup></select><label><input type="checkbox" id="met"> Metrónomo</label> <label><input type="checkbox" id="loop"> 🔁 Loop</label> <label><input type="checkbox" id="chd" checked> 🎹 Acordes</label> <select id="ksnd" aria-label="Sonido de acordes"><option value="pad" selected>Ambient suave</option><option value="both">Ambient + piano</option><option value="ep">Piano eléctrico suave</option></select> <label><input type="checkbox" id="vz" checked> 🎬 Vista</label> · <span id="prog">0/24</span></span></nav>
 <div class="pl" id="pl"><div class="pl-top"><span id="plTitle">—</span><span class="pl-bpm">● <b id="plBpm">80</b> BPM</span><button class="pl-x" onclick="plClose()" aria-label="Cerrar">✕</button></div>
@@ -259,6 +260,36 @@ body.plon main{padding-bottom:460px!important}
 <div class="info nrow"><b>Notas:</b> <span class="nts"></span></div>
 <div class="act"><button class="play" data-n="" onclick="playEx(this)">▶ Escuchar</button></div></article>
 </section>
+
+<section id="mastil"><div class="shead"><p class="kick"><span style="background:#ff4fd8"></span>PASO 5 — TODO EL MÁSTIL</p>
+<h2>Todas las posibilidades <em style="color:#ff4fd8">en cada tonalidad.</em></h2><p class="intro">Escoge la tonalidad y qué quieres ver: una escala o las notas de un acorde (arpegio) en todo el mástil hasta el traste 15. Usa las posiciones para practicar por zonas.</p></div>
+<article class="card" id="mapCard" style="--c:#ff4fd8"><header><div><h4>Mástil completo</h4><p class="sub map-t"></p></div></header>
+<div class="ctl"><label>Tonalidad <select data-k="key" onchange="mapShow()"><option value="0">C</option><option value="1">C#/Db</option><option value="2" selected>D</option><option value="3">Eb</option><option value="4">E</option><option value="5">F</option><option value="6">F#/Gb</option><option value="7">G</option><option value="8">Ab</option><option value="9">A</option><option value="10">Bb</option><option value="11">B</option></select></label>
+<label>Ver <select data-k="what" onchange="mapShow()"><optgroup label="Escalas"><option value="maj">Mayor</option><option value="pmaj" selected>Pentatónica mayor</option><option value="blM">Blues mayor</option><option value="mix">Mixolidio</option><option value="lid">Lidio</option><option value="min">Menor natural</option><option value="pmin">Pentatónica menor</option><option value="blm">Blues menor</option><option value="dor">Dórico</option><option value="fri">Frigio</option><option value="har">Menor armónica</option><option value="mel">Menor melódica</option></optgroup>
+<optgroup label="Notas de cada acorde (arpegios)"><option value="ch1">I</option><option value="ch2">ii</option><option value="ch3">iii</option><option value="ch4">IV</option><option value="ch5">V</option><option value="ch6">vi</option><option value="ch7">vii°</option></optgroup></select></label>
+<label>Posición <select data-k="pos" onchange="mapShow()"><option value="all">Todo el mástil</option><option value="1">Posición 1</option><option value="2">Posición 2</option><option value="3">Posición 3</option><option value="4">Posición 4</option><option value="5">Posición 5</option></select></label>
+<label>Mostrar <select data-k="lbl" onchange="mapShow()"><option value="note">Nombre de nota</option><option value="deg">Grado (1, 3, 5…)</option></select></label></div>
+<div class="map-neck"></div>
+<div class="info nrow"><b>Notas:</b> <span class="map-deg"></span></div>
+<div class="map-chords lab-safe info"></div>
+<div class="tip" style="--c:#ff4fd8"><b>CÓMO</b><span>Rosa = tónica · Amarillo = 3ra y 5ta (las más seguras) · Azul = las demás notas. Busca la misma nota en otras cuerdas: así dejas de depender de una sola posición.</span></div>
+</article></section>
+
+<section id="biblioteca"><div class="shead"><p class="kick"><span style="background:#ffc21a"></span>PASO 6 — BIBLIOTECA</p>
+<h2>158 escalas, frases de paso <em style="color:#ffc21a">y fills.</em></h2><p class="intro">Todo en cualquier tonalidad, con audio, tablatura y la vista del mástil. Ve uno por uno con ◀ ▶ y marca los que ya dominas.</p></div>
+<article class="card lab" id="libCard" style="--c:#ffc21a">
+<header><div><p class="sub lib-cat"></p><h4></h4><p class="sub" id="libCnt"></p></div><span class="chip ch"></span></header>
+<div class="ctl">
+<div class="tsel"><label>Tonalidad <select data-k="key" onchange="libShow()"><option value="0">C</option><option value="1">C#/Db</option><option value="2" selected>D</option><option value="3">Eb</option><option value="4">E</option><option value="5">F</option><option value="6">F#/Gb</option><option value="7">G</option><option value="8">Ab</option><option value="9">A</option><option value="10">Bb</option><option value="11">B</option></select></label><span class="tinfo"></span></div>
+<label>Categoría <select data-k="cat" onchange="libFill()"><option value="all">Todo (158)</option><option value="Escalas">Escalas (48)</option><option value="Frases de paso">Frases de paso (60)</option><option value="Fills">Fills (50)</option></select></label>
+<label style="flex:1;min-width:220px">Ejercicio <select data-k="item" onchange="libPick()" style="max-width:100%"></select></label>
+<div class="libnav"><button onclick="libStep(-1)">◀ Anterior</button><button onclick="libStep(1)">Siguiente ▶</button></div></div>
+<p class="sub lib-desc"></p>
+<div class="dyn"></div>
+<div class="info nrow"><b>Notas:</b> <span class="nts"></span></div>
+<div class="tip" style="--c:#ffc21a"><b>CÓMO</b><span class="lib-tip"></span></div>
+<div class="act"><button class="play" data-n="" onclick="playEx(this)">▶ Escuchar</button><label class="lib-done"><input type="checkbox" onchange="libDone(this)"> Dominado</label></div>
+</article></section>
 
 <section id="slap"><div class="shead"><p class="kick"><span style="background:#ffc21a"></span>SECCIÓN 05 — SLAP SENCILLO</p>
 <h2>12 <em style="color:#ffc21a">ejemplos de slap.</em></h2><p class="intro">T = golpe de pulgar · P = pop (jalar la cuerda con el índice) · x = nota muerta · h = hammer-on. El audio usa un sonido de slap automáticamente.</p></div><div class="cat" id="slap-1"><div class="cathead"><h3>Fundamentos del <em style="color:#ffc21a">slap.</em></h3><p>Pulgar (T), pop (P) y notas muertas (x). Toca despacio: el sonido limpio vale más que la velocidad.</p></div><div class="grid"><article class="card" style="--c:#ff2e88" data-ex='{&quot;e&quot;:[[28,0,4,&quot;r&quot;,&quot;T&quot;],[28,4,4,&quot;r&quot;,&quot;T&quot;],[28,8,2,&quot;r&quot;,&quot;T&quot;],[28,10,2,&quot;r&quot;,&quot;T&quot;],[28,12,4,&quot;h&quot;,&quot;T&quot;]],&quot;sl&quot;:true,&quot;c&quot;:&quot;E&quot;,&quot;t&quot;:16,&quot;k&quot;:4,&quot;mn&quot;:false}'>
@@ -869,4 +900,181 @@ function practiceInit(){guideMeter();
  const lc=document.getElementById('labCard');if(lc)labBuild(lc);
  document.querySelectorAll('.card.sc').forEach(scBuild)}
 window.addEventListener('DOMContentLoaded',practiceInit);
+/* ===== Biblioteca: 150+ escalas, frases de paso y fills (todas en cualquier tonalidad) ===== */
+Object.assign(SCT,{
+ blm:['Blues menor',[0,3,5,6,7,10],['1','b3','4','b5','5','b7']],
+ blM:['Blues mayor',[0,2,3,4,7,9],['1','2','b3','3','5','6']],
+ dor:['Dórico',[0,2,3,5,7,9,10],['1','2','b3','4','5','6','b7']],
+ mix:['Mixolidio',[0,2,4,5,7,9,10],['1','2','3','4','5','6','b7']],
+ lid:['Lidio',[0,2,4,6,7,9,11],['1','2','3','#4','5','6','7']],
+ fri:['Frigio',[0,1,3,5,7,8,10],['1','b2','b3','4','5','b6','b7']],
+ har:['Menor armónica',[0,2,3,5,7,8,11],['1','2','b3','4','5','b6','7']],
+ mel:['Menor melódica',[0,2,3,5,7,9,11],['1','2','b3','4','5','6','7']]});
+const MINT=['min','pmin','blm','dor','fri','har','mel'];
+const SCUSE={maj:'La base de todo: para caminar entre acordes en canciones en mayor.',min:'Para canciones en tonalidad menor.',pmaj:'La más segura para worship: frases melódicas sin choques.',pmin:'Sabor soul/gospel; tonalidad menor o frases con blues.',
+ blm:'Pentatónica menor + la b5: el color gospel/blues. Úsala como nota de paso.',blM:'Pentatónica mayor + b3: muy gospel y funk sobre acordes mayores.',
+ dor:'Menor con 6ta mayor: suena brillante en acordes menores (el ii y el vi).',mix:'Mayor con b7: perfecta sobre el acorde V y en grooves funk.',
+ lid:'Mayor con #4: sonido flotante, bonito sobre el IV.',fri:'Menor oscura con b2: color latino/flamenco.',har:'Menor con 7ma mayor: para el V7 en canciones en menor.',mel:'Menor con 6ta y 7ma mayores: sonido jazz/gospel moderno.'};
+
+function genScale(k,ty,ex){const T=SCT[ty],iv=T[1],mn=MINT.includes(ty),n=iv.length;
+ const r=lowRoot(k)<LOW+2?lowRoot(k)+12:lowRoot(k);const S=setNotes(k,iv);const ri=S.indexOf(r);const at=i=>S[ri+i];let seq=[];
+ if(ex=='updown'){for(let i=0;i<=n;i++)seq.push(at(i));for(let i=n-1;i>=0;i--)seq.push(at(i))}
+ else if(ex=='thirds'){for(let i=0;i<n;i++){seq.push(at(i),at(i+2))}seq.push(at(n))}
+ else if(ex=='groups'){for(let i=0;i<Math.min(n,5);i++)for(let j=0;j<4;j++)seq.push(at(i+j));seq.push(at(n))}
+ else if(ex=='two'){let b=ri;if(at(2*n)>55&&S.indexOf(r-12)>=0&&r-12>=LOW)b=S.indexOf(r-12);let top=2*n;while(S[b+top]>55)top--;for(let i=0;i<=top;i++)seq.push(S[b+i]);for(let i=top-1;i>=0;i--)seq.push(S[b+i])}
+ const ev=[];let t=0;const d=seq.length>20?1:2;seq.forEach(m=>{ev.push([m,t,d,((m-k)%12+12)%12==0?'r':'o','']);t+=d});const tot=Math.ceil(t/16)*16;if(ev.length)ev[ev.length-1][2]+=tot-t;
+ return{ev,t:tot,c:nn(k,k,mn)+(mn?'m':''),mn,iv,dg:T[2],name:T[0]}}
+
+/* --- fills: grados de la tonalidad; ' = octava arriba, , = octava abajo; :n = duración en semicorcheas.
+   prefijos: ~ slide, ^ hammer, _ pull, % ghost --- */
+const FILLDB=[
+['Pentatónica bajando',[
+ ['Bajada corta a la tónica',5,"5':1 3':1 2':1 1':1"],
+ ['Bajada larga desde la 6ta',5,"6':2 5':2 3':1 2':1 1':1 6:1"],
+ ['Cascada de semicorcheas',1,"5':1 3':1 2':1 1':1 6:1 5:1 3:1 2:1"],
+ ['Bajada con respiro',4,"r:2 3':1 2':1 1':2 6:2"],
+ ['Bajada a la 5ta y tónica',5,"3':1 2':1 1':1 6:1 5:4"],
+ ['Bajada en tresillo',1,"6':2 5':1 3':1 2':2 1':1 6:1"],
+ ['Bajada desde la octava',6,"1':2 6:2 5:2 3:2"],
+ ['Bajada con nota larga',5,"5':4 3':2 2':2"]]],
+['Pentatónica subiendo',[
+ ['Subida a la octava',1,"1:1 2:1 3:1 5:1 6:2 1':2"],
+ ['Subida corta',4,"3:1 5:1 6:1 1':1"],
+ ['Subida desde la 5ta baja',5,"5,:2 6,:2 1:2 2:1 3:1"],
+ ['Subida y caída',1,"1:1 3:1 5:1 6:1 1':2 6:2"],
+ ['Subida de un tiempo',6,"6,:1 1:1 2:1 3:1"],
+ ['Subida con salto de octava',5,"5,:2 5:2 6:2 1':2"]]],
+['Escala (paso a paso)',[
+ ['Escalera mayor bajando',5,"1':2 7:2 6:2 5:2"],
+ ['Escalera mayor subiendo',4,"4:2 5:2 6:2 7:2"],
+ ['Caminata de negras',4,"4:4 5:4 6:4 7:4"],
+ ['Bajada de 4ta a tónica',4,"4:2 3:2 2:2 7,:2"],
+ ['Subida 5-6-7',5,"5:2 6:2 7:4"],
+ ['Escalera en semicorcheas',5,"5:1 6:1 7:1 1':1 7:1 6:1 5:1 7,:1"],
+ ['Giro escala arriba-abajo',1,"3:1 4:1 5:1 6:1 5:1 4:1 3:1 2:1"],
+ ['Bajada larga de la escala',6,"6:2 5:2 4:2 3:2 2:2 7,:2"]]],
+['Cromáticos',[
+ ['Aproximación desde abajo',5,"5:2 7,:2"],
+ ['Cromático subiendo a la tónica',5,"6,:1 b7,:1 7,:2"],
+ ['Cromático bajando a la tónica',4,"3:1 b3:1 2:1 b2:1"],
+ ['Encierro (arriba-abajo)',5,"5:2 2:1 7,:1"],
+ ['Cromático 3-4-#4-5',1,"3:2 4:2 #4:2 5:2"],
+ ['Cromático hacia el IV',1,"1:2 2:2 b3:2 3:2"]]],
+['Arpegios',[
+ ['Arpegio mayor subiendo',1,"1:2 3:2 5:2 1':2"],
+ ['Arpegio del V',5,"5,:2 7,:2 2:2 5:2"],
+ ['Arpegio del IV',4,"4:2 6:2 1':2 6:2"],
+ ['Arpegio del vi (menor)',6,"6,:2 1:2 3:2 6:2"],
+ ['Arpegio con 7ma',5,"5,:2 7,:2 2:2 4:2"],
+ ['Arpegio rápido',1,"1:1 3:1 5:1 1':1"]]],
+['Octavas y quintas',[
+ ['Octava y quinta',1,"1:2 5:2 1':2 5:2"],
+ ['Octavas que suben',4,"4:2 4':2 5:2 5':2"],
+ ['Quinta-octava-quinta',5,"5,:2 2:2 5:2 2:2"],
+ ['Octava saltada',1,"1:1 1':1 1:1 1':1 5:2 3:2"]]],
+['Técnicas (slide, hammer, ghost)',[
+ ['Slide a la 5ta',1,"3:2 ~5:2 3:2 2:2"],
+ ['Hammer-on pentatónico',5,"2:1 ^3:1 5:1 ^6:1"],
+ ['Pull-off bajando',5,"3':1 _2':1 1':1 _6:1"],
+ ['Ghost notes antes del cambio',1,"1:1 %1:1 %1:1 5:1 6:2 7:2"],
+ ['Slide largo a la octava',1,"5:2 ~1':4 6:2"],
+ ['Hammer y slide combinados',4,"6,:1 ^1:1 2:2 ~3:2 2:2"]]],
+['Melódicos agudos (worship)',[
+ ['Frase alta que respira',5,"r:2 5':2 6':1 5':1 3':2 2':2 1':2"],
+ ['Pregunta y respuesta',1,"3':2 2':2 r:2 2':1 3':1 5':2 3':2"],
+ ['Suspiro descendente',4,"6':4 5':2 3':2"],
+ ['Melodía 3-2-1',5,"3':4 2':2 1':2"],
+ ['Adorno de la 9na',1,"2':2 3':2 2':2 1':2"],
+ ['Frase de cierre',5,"5':2 3':2 2':2 1':1 6:1"]]]];
+
+/* frases de paso: de un acorde a otro, en 5 estilos */
+const MOVES=[[1,4],[1,5],[1,6],[4,5],[4,1],[5,1],[5,6],[6,4],[6,5],[2,5],[4,6],[1,3]];
+const PSTY=[['escala','Escalera'],['aprox','Aproximación cromática'],['arpe','Arpegio'],['penta','Pentatónica melódica'],['octava','Octava y quinta']];
+const ROMAN=['','I','ii','iii','IV','V','vi','vii°'];
+
+function buildLib(){const L=[];
+ const sex=[['updown','subir y bajar'],['thirds','en terceras'],['groups','grupos de 4'],['two','dos octavas']];
+ Object.keys(SCT).forEach(ty=>sex.forEach(([e,en])=>L.push({cat:'Escalas',name:`${SCT[ty][0]} · ${en}`,kind:'sc',ty,ex:e})));
+ MOVES.forEach(([a,b])=>PSTY.forEach(([s,sn])=>L.push({cat:'Frases de paso',name:`${ROMAN[a]} → ${ROMAN[b]} · ${sn}`,kind:'pa',a,b,sty:s})));
+ FILLDB.forEach(([fam,its])=>its.forEach(([nm,f,seq])=>L.push({cat:'Fills',fam,name:`${fam} · ${nm}`,kind:'fi',f,seq})));
+ L.forEach((x,i)=>x.id=i+1);return L}
+const LIB=buildLib();
+
+function tokPitch(tok,R){const m=tok.match(/^([b#]?)([1-7])([',]*)$/);if(!m)return null;let p=R+MAJ[+m[2]-1]+(m[1]=='b'?-1:m[1]=='#'?1:0);
+ for(const c of m[3])p+=c=="'"?12:-12;return p}
+function genFill(k,it){const M=METERS['4/4'],BP=M.bp,c=chordOf(k,it.f),Rk=lowRoot(k),Rc=lowRoot(c.pc);let fl=[];let tot=0;
+ it.seq.trim().split(/\s+/).forEach(t=>{const [a,d]=t.split(':');const dd=+d;let art='',tk=a;if('~^_%'.includes(tk[0])){art={'~':'s','^':'h','_':'p','%':'g'}[tk[0]];tk=tk.slice(1)}
+  fl.push({r:tk=='r',m:tk=='r'?null:tokPitch(tk,Rk),d:dd,art});tot+=dd});
+ /* registro: que quepa en el mástil */
+ const ps=fl.filter(x=>!x.r).map(x=>x.m);let sh=0;if(Math.max(...ps)>55)sh=-12;if(Math.min(...ps)+sh<LOW)sh+=12;fl.forEach(x=>{if(!x.r)x.m+=sh});
+ const ev=[];const g=[];groove(Rc,M,BP,g,c.third,c.fifth);g.forEach(e=>ev.push([e[0],e[1],e[2],'r','']));
+ const start=2*BP-tot;const g2=[];groove(Rc,M,start-BP,g2,c.third,c.fifth);g2.forEach(e=>ev.push([e[0],e[1]+BP,e[2],'r','']));
+ let t=start;fl.forEach(x=>{if(!x.r)ev.push([x.m,t,x.d,'h',x.art]);t+=x.d});
+ const lastP=ps.length?ps[ps.length-1]+sh:Rk;const land=Math.abs(Rk+12-lastP)<Math.abs(Rk-lastP)&&Rk+12<=55?Rk+12:Rk;
+ ev.push([land,2*BP,8,'r','']);ev.push([Rk,2*BP+8,8,'r','']);
+ const cl=nn(c.pc,k,false)+(c.q=='m'?'m':c.q=='dim'?'°':''),I=nn(k,k,false);
+ return{ev,t:3*BP,c:`${cl} → ${cl} → ${I}`,mn:false}}
+function genPass(k,it){const M=METERS['4/4'],BP=M.bp,ca=chordOf(k,it.a),cb=chordOf(k,it.b),R=lowRoot(ca.pc),T=lowRoot(cb.pc),zl=8;
+ const ev=[];const g=[];groove(R,M,BP-zl,g,ca.third,ca.fifth);g.forEach(e=>ev.push([e[0],e[1],e[2],'r','']));
+ let t=BP-zl;fillNotes(it.sty,R,T,k,ca,zl,M).forEach(([m,d])=>{ev.push([m,t,d,'h','']);t+=d});
+ const g2=[];groove(T,M,BP,g2,cb.third,cb.fifth);g2.forEach(e=>ev.push([e[0],e[1]+BP,e[2],'r','']));
+ const la=nn(ca.pc,k,false)+(ca.q=='m'?'m':ca.q=='dim'?'°':''),lb=nn(cb.pc,k,false)+(cb.q=='m'?'m':cb.q=='dim'?'°':'');
+ return{ev,t:2*BP,c:`${la} → ${lb}`,mn:false}}
+const PDESC={escala:'Camina por la escala hacia la tónica del próximo acorde.',aprox:'Notas del acorde y termina medio tono antes del próximo acorde.',arpe:'Sube por el arpegio del acorde actual (1-3-5-8).',penta:'Frase melódica con la pentatónica que baja al próximo acorde.',octava:'Octava y quinta del acorde para empujar el cambio.'};
+const FDESC={'Pentatónica bajando':'Notas 1-2-3-5-6 de la tonalidad bajando hacia la tónica. Lo más seguro y melódico.','Pentatónica subiendo':'La pentatónica subiendo: levanta la energía antes del coro.',
+ 'Escala (paso a paso)':'Notas de la escala mayor una tras otra; conecta acordes con suavidad.','Cromáticos':'Notas a medio tono que “empujan” hacia la tónica. Úsalas de paso, nunca para quedarte.',
+ 'Arpegios':'Notas del acorde (1-3-5-7): suenan llenas y nunca chocan.','Octavas y quintas':'Saltos de octava y quinta: fuerza y movimiento, muy usado en coros.',
+ 'Técnicas (slide, hammer, ghost)':'Mismo concepto con técnica: slides, hammer-ons, pull-offs y ghost notes para que fluya.','Melódicos agudos (worship)':'Frases en registro alto, que cantan como una segunda voz. Para momentos suaves.'};
+
+let LIBI=0;const LIBD=(()=>{try{return JSON.parse(localStorage.getItem('bajoLib')||'{}')}catch(e){return{}}})();
+function libList(){const card=document.getElementById('libCard');const cat=V(card,'cat');return LIB.filter(x=>cat=='all'||x.cat==cat)}
+function libFill(){const card=document.getElementById('libCard'),sel=card.querySelector('[data-k=item]'),L=libList();
+ sel.innerHTML=L.map((x,i)=>`<option value="${i}">#${x.id} ${x.name}${LIBD[x.id]?' ✓':''}</option>`).join('');LIBI=0;libShow()}
+function libStep(d){const L=libList();LIBI=(LIBI+d+L.length)%L.length;document.querySelector('#libCard [data-k=item]').value=LIBI;libShow()}
+function libPick(){LIBI=+document.querySelector('#libCard [data-k=item]').value;libShow()}
+function libDone(cb){const it=libList()[LIBI];LIBD[it.id]=cb.checked;try{localStorage.setItem('bajoLib',JSON.stringify(LIBD))}catch(e){}libCount();
+ const o=document.querySelector(`#libCard [data-k=item] option[value="${LIBI}"]`);if(o)o.textContent=`#${it.id} ${it.name}${cb.checked?' ✓':''}`}
+function libCount(){document.getElementById('libCnt').textContent=`${LIB.filter(x=>LIBD[x.id]).length}/${LIB.length} dominados`}
+function libShow(){const card=document.getElementById('libCard');if(typeof stopAll=='function')try{stopAll()}catch(e){}
+ const it=libList()[LIBI],k=+V(card,'key');let g,desc,tip;
+ if(it.kind=='sc'){g=genScale(k,it.ty,it.ex);desc=SCUSE[it.ty];tip='Tócala lento con el metrónomo; di el grado en voz alta mientras tocas.'}
+ else if(it.kind=='pa'){g=genProg(it,k);desc=PDESC[it.sty];tip=`La frase va en los tiempos 3-4 del primer compás y llega a la tónica de ${ROMAN[it.b]} en el tiempo 1.`}
+ else{g=genFill(k,it);desc=FDESC[it.fam];tip=`El fill va al final del compás 2 y resuelve en la tónica (I) en el compás 3. Funciona sobre el ${ROMAN[it.f]}.`}
+ card.dataset.ex=JSON.stringify({e:g.ev,c:g.c,t:g.t,k,mn:g.mn,bp:16,bt:4,sl:false});
+ card.querySelector('h4').textContent=`#${it.id} · ${it.name}`;card.querySelector('.lib-cat').textContent=it.cat.toUpperCase();
+ card.querySelector('.lib-desc').textContent=desc;card.querySelector('.lib-tip').textContent=tip;card.querySelector('.ch').textContent=g.c;
+ card.querySelector('.lib-done input').checked=!!LIBD[it.id];
+ transp(card.querySelector('.tsel select'))}
+function genProg(it,k){return genPass(k,it)}
+
+/* --- mástil completo: todas las posibilidades por tonalidad --- */
+function neckAll(k,iv,dg,mn,pos,hl){const W=560,L=30,R=10,T=24,SG=22,cells=15,cw=(W-L-R-18)/cells,nut=L+18,nS=5-MS,H=T+(nS-1)*SG+40;let o=`<svg viewBox="0 0 ${W} ${H}" class="neck" role="img">`;
+ o+=`<rect x="${nut}" y="${T-12}" width="${(cells*cw).toFixed(1)}" height="${(nS-1)*SG+24}" rx="4" fill="#0a0612"/>`;
+ if(pos!=null){const a=pos[0],b=pos[1];o+=`<rect x="${(a==0?nut-18:nut+(a-1)*cw).toFixed(1)}" y="${T-14}" width="${((b-Math.max(a,1)+1)*cw+(a==0?18:0)).toFixed(1)}" height="${(nS-1)*SG+28}" rx="8" fill="none" stroke="#ffc21a" stroke-width="2" stroke-dasharray="5 4"/>`}
+ for(let c=0;c<=cells;c++){const x=nut+c*cw;o+=`<line x1="${x.toFixed(1)}" y1="${T-12}" x2="${x.toFixed(1)}" y2="${T+(nS-1)*SG+12}" stroke="#d8d4e6" stroke-width="${c==0?3.5:1.1}" opacity="${c==0?1:.45}"/>`}
+ for(let s=MS;s<5;s++){const y=T+(4-s)*SG;o+=`<line x1="${nut-14}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#f1eef8" stroke-width="${(1+(4-s)*.3).toFixed(2)}" opacity=".6"/><text x="${L-18}" y="${y+4.5}" class="nl">${SN[s]}</text>`}
+ for(let c=1;c<=cells;c++)o+=`<text x="${(nut+(c-.5)*cw).toFixed(1)}" y="${T+(nS-1)*SG+30}" class="${[3,5,7,9,12,15].includes(c)?'nfb':'nf'}" text-anchor="middle">${c}</text>`;
+ for(let s=MS;s<5;s++)for(let f=0;f<=cells;f++){const m=OPEN[s]+f,d=((m-k)%12+12)%12,i=iv.indexOf(d);if(i<0)continue;const x=f==0?nut-9:nut+(f-.5)*cw,y=T+(4-s)*SG;
+  const inP=pos==null||(f>=pos[0]&&f<=pos[1]);const lab=dg[i];const col=d==0?'#ff2e88':(hl.includes(lab))?'#ffc21a':'#1ec8f5';
+  o+=`<g opacity="${inP?1:.22}"><circle cx="${x.toFixed(1)}" cy="${y}" r="9" fill="${col}" stroke="#fff" stroke-width="1"/><text x="${x.toFixed(1)}" y="${y+3.3}" class="fnn" text-anchor="middle">${MV==='deg'?lab:nn(m,k,mn)}</text></g>`}
+ return o+'</svg>'}
+let MV='note';
+function mapShow(){const card=document.getElementById('mapCard');if(!card)return;const k=+V(card,'key'),what=V(card,'what'),ps=V(card,'pos');MV=V(card,'lbl');
+ let iv,dg,mn,title,hl;
+ if(what.startsWith('ch')){const d=+what.slice(2),c=chordOf(k,d);const ivr=[0,c.third,c.fifth,[1,4].includes(d)?11:10];const suf=[1,4].includes(d)?'maj7':d==5?'7':d==7?'m7b5':'m7';
+  iv=ivr.map(x=>((c.pc-k+x)%12+12)%12);dg=['1','3','5','7'].map((x,i)=>i==1&&c.third==3?'b3':i==2&&c.fifth==6?'b5':i==3?(ivr[3]==11?'7':'b7'):x);
+  mn=false;hl=['3','b3','5','b5'];const root=c.pc;title=`Arpegio de ${ROMAN[d]} = ${nn(root,k,false)}${suf} · las notas del acorde en todo el mástil`;
+  /* dibujar con la tónica del acorde en rosa */
+  const ivc=ivr.map(x=>x%12);card.querySelector('.map-neck').innerHTML=neckAll(root,ivc,dg,mn,ps=='all'?null:posWin(root,+ps),hl);
+  card.querySelector('.map-deg').innerHTML=ivr.map((x,i)=>`<span class="nt"><b>${nn(root+x,k,false)}</b><small class="${i==0?'d1':''}">${dg[i]}</small></span>`).join('');
+  card.querySelector('.map-t').textContent=title;mapInfo(card,k);return}
+ const T=SCT[what];iv=T[1];dg=T[2];mn=MINT.includes(what);hl=['3','b3','5'];title=`${T[0]} de ${nn(k,k,mn)}${mn?'m':''}`;
+ card.querySelector('.map-neck').innerHTML=neckAll(k,iv,dg,mn,ps=='all'?null:posWin(k,+ps),hl);
+ card.querySelector('.map-deg').innerHTML=iv.map((x,i)=>`<span class="nt"><b>${nn(k+x,k,mn)}</b><small class="${i==0?'d1':''}">${dg[i]}</small></span>`).join('');
+ card.querySelector('.map-t').textContent=title+' · '+SCUSE[what];mapInfo(card,k)}
+function posWin(root,p){/* 5 posiciones a lo largo del mástil, empezando en la tónica de la cuerda E */let f0=((root-28)%12+12)%12;const st=[0,2,4,7,9][p-1];let a=f0+st-1;if(a>11)a-=12;a=Math.max(0,a);return[a,a+4]}
+function mapInfo(card,k){const rows=[1,2,3,4,5,6,7].map(d=>{const c=chordOf(k,d);return `<span><b>${ROMAN[d]}</b> ${nn(c.pc,k,false)}${c.q=='m'?'m':c.q=='dim'?'°':''}: ${[0,c.third,c.fifth].map(i=>nn(c.pc+i,k,false)).join(' · ')}</span>`}).join('');
+ card.querySelector('.map-chords').innerHTML=`<p><b>Acordes de ${nn(k,k,false)} y sus notas:</b></p><div class="safe">${rows}</div>`}
+
+window.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('libCard')){libFill();libCount()}mapShow()});
 </script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body></html>
