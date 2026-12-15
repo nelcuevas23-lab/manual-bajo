@@ -168,6 +168,7 @@ body.plon main{padding-bottom:460px!important}
 .fnn{fill:#0b0f1c;font:800 9px Poppins,sans-serif}
 .tuner{max-width:520px;margin:14px auto 0;text-align:center}.tn-dial{width:100%;max-width:360px;display:block;margin:0 auto}.tn-l{fill:#9fb0d6;font:700 12px Poppins,sans-serif}
 .tn-note{font:900 84px/1 Poppins,sans-serif;color:#fff;margin:-6px 0 2px;transition:color .15s}.tn-note.ok{color:#22e39a;text-shadow:0 0 24px rgba(34,227,154,.6)}.tn-note.idle{color:#3a4566}
+.tn-note.pulse{animation:tnp .5s ease-out}@keyframes tnp{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
 .tn-msg{font-weight:700;font-size:16px;margin:4px 0}.tn-hz{margin:0 0 6px}#tnBtn.on{background:#22e39a;color:#0b0f1c}
 .tn-str{display:flex;justify-content:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}.tn-str div{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tn-str button{width:52px;height:52px;border-radius:50%;border:2px solid #2a3a66;background:#0e1630;color:#fff;font:900 20px Poppins,sans-serif}.tn-str button.on{border-color:#22e39a;box-shadow:0 0 14px rgba(34,227,154,.6)}.tn-str button.sel{background:#22e39a;color:#0b0f1c}
@@ -214,7 +215,7 @@ body.plon main{padding-bottom:460px!important}
 <div class="act" style="justify-content:center"><button id="tnBtn" class="play" onclick="tunToggle()">🎤 Activar afinador</button></div>
 <p class="sub" id="tnMode" style="text-align:center">Modo automático: detecta la cuerda</p>
 <div class="tn-str"></div>
-<div class="tip" style="--c:#22e39a"><b>TIPS</b><span>Toca la cuerda con fuerza media y deja que suene; mide mejor después del primer golpe. Acerca el celular al bajo o al amplificador. Toca una letra para afinar solo esa cuerda; “🔊 oír” toca la nota de referencia. Afinación estándar: B E A D G.</span></div>
+<div class="tip" style="--c:#22e39a"><b>TIPS</b><span>Toca la cuerda con fuerza media y deja que suene; mide mejor después del primer golpe. Acerca el celular al bajo o al amplificador. Toca una letra para afinar solo esa cuerda; “🔊 oír” toca la nota de referencia. Cuando la cuerda queda afinada suena un “ding”. Afinación estándar: B E A D G.</span></div>
 </article></section>
 
 <section id="guia"><div class="shead"><p class="kick"><span style="background:#ff4fd8"></span>PASO 1 — LA GUÍA</p>
@@ -1104,7 +1105,7 @@ const TUN={on:false,ac:null,an:null,src:null,stream:null,buf:null,hist:[],raf:0,
 const TSTR=[{n:'B',m:23},{n:'E',m:28},{n:'A',m:33},{n:'D',m:38},{n:'G',m:43}];
 const mHz=m=>440*Math.pow(2,(m-69)/12);
 /* YIN con decimación: funciona desde B0 (31 Hz) */
-function detectPitch(x,sr){let rms=0;for(let i=0;i<x.length;i++)rms+=x[i]*x[i];rms=Math.sqrt(rms/x.length);if(rms<.006)return null;
+function detectPitch(x,sr){let rms=0;for(let i=0;i<x.length;i++)rms+=x[i]*x[i];rms=Math.sqrt(rms/x.length);if(rms<.0025)return null;
  const D=4,n=Math.floor(x.length/D),y=new Float32Array(n);let a=0,b=0;/* pasa-bajos simple antes de decimar */
  for(let i=0,j=0;j<n;j++){let s=0;for(let q=0;q<D;q++,i++){a+=.35*(x[i]-a);b+=.35*(a-b);s+=b}y[j]=s/D}
  const fs=sr/D,tmin=Math.floor(fs/420),tmax=Math.min(Math.floor(fs/27),Math.floor(n/2)-1),W=n-tmax;if(W<tmax)return null;
@@ -1115,16 +1116,25 @@ function detectPitch(x,sr){let rms=0;for(let i=0;i<x.length;i++)rms+=x[i]*x[i];r
  const p0=c[T-1],p1=c[T],p2=c[T+1],den=p0-2*p1+p2,sh=den?.5*(p0-p2)/den:0;return{f:fs/(T+sh),rms}}
 function tunTarget(f){/* cuerda objetivo; permite leer armónicos (2x, 3x, 4x) del micrófono del celular */
  const strs=TSTR.slice(MS);const cand=TUN.target=='auto'?strs:strs.filter(s=>s.n==TUN.target);let best=null;
- cand.forEach(s=>[1,2,3,4].forEach(h=>{const c=1200*Math.log2(f/(mHz(s.m)*h));if(Math.abs(c)<350&&(!best||Math.abs(c)<Math.abs(best.c)))best={s,h,c}}));return best}
+ const PEN={1:0,2:30,3:90,4:110};
+ cand.forEach(s=>[1,2,3,4].forEach(h=>{const c=1200*Math.log2(f/(mHz(s.m)*h));if(Math.abs(c)>350)return;let sc=Math.abs(c)+PEN[h];if(TUN.lock===s.n)sc-=40;if(!best||sc<best.sc)best={s,h,c,sc}}));
+ if(best){if(TUN.lock!==best.s.n){TUN.dinged=null;TUN.okN=0}TUN.lock=best.s.n}return best}
 function tunLoop(){if(!TUN.on)return;TUN.an.getFloatTimeDomainData(TUN.buf);const r=detectPitch(TUN.buf,TUN.ac.sampleRate);
  if(r){const tg=tunTarget(r.f);if(tg){TUN.hist.push(tg.c);if(TUN.hist.length>7)TUN.hist.shift();const sorted=[...TUN.hist].sort((a,b)=>a-b);const c=sorted[sorted.length>>1];
    tunDraw(tg.s,c,mHz(tg.s.m)*Math.pow(2,c/1200))}else{const m=69+12*Math.log2(r.f/440);tunFree(m)}TUN.quiet=0}
- else if(++TUN.quiet>40){TUN.hist=[];document.getElementById('tnNote').classList.add('idle');document.getElementById('tnMsg').textContent='Toca una cuerda al aire…'}
+ else if(++TUN.quiet>40){TUN.hist=[];TUN.lock=null;document.getElementById('tnNote').classList.add('idle');document.getElementById('tnMsg').textContent='Toca una cuerda al aire…'}
  TUN.raf=requestAnimationFrame(tunLoop)}
-function tunDraw(s,c,hz){const ok=Math.abs(c)<4,el=document.getElementById('tnNote');el.classList.remove('idle');el.textContent=s.n;el.classList.toggle('ok',ok);
+function tunDing(){const a=TUN.ac;if(!a)return;const t0=a.currentTime+.01,out=a.createGain();out.gain.value=.22;out.connect(a.destination);
+ [[1318.5,0,.9],[1975.5,.09,.8],[2637,.09,.25]].forEach(([f,dt,g])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.value=f;
+  e.gain.setValueAtTime(0,t0+dt);e.gain.linearRampToValueAtTime(g,t0+dt+.008);e.gain.exponentialRampToValueAtTime(.001,t0+dt+.9);o.connect(e);e.connect(out);o.start(t0+dt);o.stop(t0+dt+1)});
+ try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}
+function tunDraw(s,c,hz){const ok=Math.abs(c)<4;
+ if(ok){TUN.okN=(TUN.okN||0)+1;if(TUN.okN==8&&TUN.dinged!==s.n){TUN.dinged=s.n;tunDing();const el=document.getElementById('tnNote');el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}}
+ else{TUN.okN=0;if(Math.abs(c)>10&&TUN.dinged===s.n)TUN.dinged=null}
+ const el=document.getElementById('tnNote');el.classList.remove('idle');el.textContent=s.n;el.classList.toggle('ok',ok);
  const ang=Math.max(-50,Math.min(50,c))*1.6;document.getElementById('tnNeedle').setAttribute('transform',`rotate(${ang.toFixed(1)} 160 150)`);
  document.getElementById('tnNeedle').setAttribute('stroke',ok?'#22e39a':Math.abs(c)<15?'#ffc21a':'#ff2e88');
- document.getElementById('tnMsg').textContent=ok?'¡Afinada! ✓':c<0?`Muy baja (${Math.round(c)} cents): aprieta la clavija ↑`:`Muy alta (+${Math.round(c)} cents): afloja la clavija ↓`;
+ document.getElementById('tnMsg').textContent=ok?'¡Afinada! ✓ 🔔':c<0?`Muy baja (${Math.round(c)} cents): aprieta la clavija ↑`:`Muy alta (+${Math.round(c)} cents): afloja la clavija ↓`;
  document.getElementById('tnHz').textContent=`${hz.toFixed(1)} Hz · cuerda ${s.n} (${mHz(s.m).toFixed(1)} Hz)`;
  document.querySelectorAll('.tn-str button').forEach(b=>b.classList.toggle('on',b.dataset.s==s.n))}
 function tunFree(m){const n=Math.round(m),c=(m-n)*100;const el=document.getElementById('tnNote');el.classList.remove('idle','ok');el.textContent=SH[((n%12)+12)%12];
@@ -1137,7 +1147,7 @@ async function tunToggle(){const btn=document.getElementById('tnBtn');if(TUN.on)
  TUN.on=true;TUN.quiet=0;btn.textContent='■ Detener afinador';btn.classList.add('on');document.getElementById('tnMsg').textContent='Toca una cuerda al aire…';tunLoop()}
 function tunStop(){TUN.on=false;cancelAnimationFrame(TUN.raf);try{TUN.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{TUN.src.disconnect()}catch(e){}
  const b=document.getElementById('tnBtn');b.textContent='🎤 Activar afinador';b.classList.remove('on');document.getElementById('tnNote').classList.add('idle')}
-function tunPick(n){TUN.target=TUN.target==n?'auto':n;TUN.hist=[];document.querySelectorAll('.tn-str button').forEach(b=>b.classList.toggle('sel',b.dataset.s==TUN.target));
+function tunPick(n){TUN.target=TUN.target==n?'auto':n;TUN.hist=[];TUN.lock=null;document.querySelectorAll('.tn-str button').forEach(b=>b.classList.toggle('sel',b.dataset.s==TUN.target));
  document.getElementById('tnMode').textContent=TUN.target=='auto'?'Modo automático: detecta la cuerda':'Afinando la cuerda '+n}
 function tunRef(n){const s=TSTR.find(x=>x.n==n);try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();synth(s.m,ctx.currentTime+.05,3,'-')}catch(e){}}
 function tunStrings(){const box=document.querySelector('.tn-str');if(!box)return;box.innerHTML=TSTR.slice(MS).map(s=>`<div><button data-s="${s.n}" onclick="tunPick('${s.n}')">${s.n}</button><a onclick="tunRef('${s.n}')">🔊 oír</a></div>`).join('')}
